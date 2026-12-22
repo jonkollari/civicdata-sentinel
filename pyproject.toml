@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "civicdata-sentinel"
+version = "0.1.0"
+description = "Canadian public-data discovery, integrity checks, and reproducible audit records"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Jon Kollari"}]
+keywords = ["canada", "open-data", "data-quality", "audit", "ckan"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Topic :: Scientific/Engineering :: Information Analysis"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.7"]
+
+[project.scripts]
+civicdata = "civicdata_sentinel.cli:main"
+
+[project.urls]
+Source = "https://github.com/jonkollari/civicdata-sentinel"
+Issues = "https://github.com/jonkollari/civicdata-sentinel/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/civicdata_sentinel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
