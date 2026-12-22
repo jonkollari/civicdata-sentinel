@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+
 from .audit import create_audit_record
 from .fingerprint import digest_file
 from .integrity import assess_metadata

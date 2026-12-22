@@ -3,6 +3,7 @@
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from typing import Any
+
 from .fingerprint import digest_json
 from .models import DatasetMetadata
 
@@ -25,7 +26,7 @@ def create_audit_record(dataset: DatasetMetadata, *, now: datetime | None = None
     if now.tzinfo is None:
         raise ValueError("now must be timezone-aware")
     metadata = dataset.to_dict()
-    body = dict(dataset_id=dataset.identifier, provider=dataset.provider, recorded_at=now.astimezone(timezone.utc).isoformat(), metadata_sha256=digest_json(metadata), metadata=metadata)
+    body = {"dataset_id": dataset.identifier, "provider": dataset.provider, "recorded_at": now.astimezone(timezone.utc).isoformat(), "metadata_sha256": digest_json(metadata), "metadata": metadata}
     return AuditRecord(**body, record_sha256=digest_json(body))
 
 

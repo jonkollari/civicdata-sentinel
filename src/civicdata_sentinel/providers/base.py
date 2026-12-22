@@ -1,6 +1,7 @@
 """Provider contract for independent public-data catalogues."""
 
 from abc import ABC, abstractmethod
+
 from ..models import DatasetMetadata
 
 

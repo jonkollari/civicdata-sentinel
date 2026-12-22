@@ -9,14 +9,17 @@ from civicdata_sentinel.cli import main
 from civicdata_sentinel.fingerprint import digest_bytes, digest_file, digest_json
 from civicdata_sentinel.integrity import IntegrityWeights, assess_metadata
 from civicdata_sentinel.models import DatasetMetadata, ResourceMetadata
-from civicdata_sentinel.providers import CKANProvider, FederalCanadaProvider, ProviderError
-
+from civicdata_sentinel.providers import (
+    CKANProvider,
+    FederalCanadaProvider,
+    ProviderError,
+)
 
 NOW = datetime(2026, 12, 22, tzinfo=timezone.utc)
 
 
 def example(**overrides):
-    data = dict(identifier="abc", title="Data", provider="test", description="Useful data", publisher="Agency", license_id="ca-ogl-lgo", modified="2026-12-20T00:00:00Z", resources=(ResourceMetadata("r", "CSV", "https://example.org/data.csv", "CSV"),))
+    data = {"identifier": "abc", "title": "Data", "provider": "test", "description": "Useful data", "publisher": "Agency", "license_id": "ca-ogl-lgo", "modified": "2026-12-20T00:00:00Z", "resources": (ResourceMetadata("r", "CSV", "https://example.org/data.csv", "CSV"),)}
     data.update(overrides)
     return DatasetMetadata(**data)
 
