@@ -1,88 +1,166 @@
 # CivicData Sentinel
 
 [![CI](https://github.com/jonkollari/civicdata-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/jonkollari/civicdata-sentinel/actions/workflows/ci.yml)
+[![Federal API smoke](https://github.com/jonkollari/civicdata-sentinel/actions/workflows/live.yml/badge.svg)](https://github.com/jonkollari/civicdata-sentinel/actions/workflows/live.yml)
 
-**Canadian public data discovery, integrity signals, and reproducible audit records.**
+**Discover, inspect and monitor Canadian public data.**
 
-CivicData Sentinel is an open-source Python toolkit for inspecting government open-data catalogue metadata, assessing documented quality signals and generating tamper-evident provenance records. Created and maintained by **[Jon Kollari](https://github.com/jonkollari)**.
+CivicData Sentinel is an open-source Python toolkit for evaluating government open-data catalogue metadata, checking resource reachability, tracking historical changes and producing reproducible audit records. Created and maintained by **[Jon Kollari](https://github.com/jonkollari)**.
 
-> **Status:** Early development (v0.1.0). Metadata scoring is a heuristic, not an assessment of a dataset's factual correctness or legal compliance. The default metadata score checks URL syntax; the separate verified score probes live resource availability. Cryptographic hashes detect changes when compared against a trusted copy; they do not independently prove who produced a record.
+Current development version: **0.1.0**. Python 3.10+; no third-party runtime dependencies. The federal catalogue is the currently implemented provider.
 
-## Quick start
+## What it does
 
-Requires Python 3.10 or later:
+- Search and retrieve datasets from Canada's federal CKAN catalogue.
+- Assess metadata completeness, resource accessibility and metadata freshness.
+- Probe resource URLs and report HTTP status, elapsed time, content type and errors.
+- Store timestamped metadata observations in SQLite and compare successive observations.
+- Identify added, removed and modified resources and changes to metadata, including licence identifiers.
+- Generate SHA-256 fingerprints and tamper-evident audit records.
+
+## Installation
 
 ```bash
 git clone https://github.com/jonkollari/civicdata-sentinel.git
 cd civicdata-sentinel
 python -m pip install -e .
-civicdata search "housing" --limit 3
-civicdata inspect <dataset-id-or-slug>
-civicdata assess <dataset-id-or-slug>
-civicdata audit <dataset-id-or-slug> > audit.json
-civicdata hash data.csv
-civicdata verify <dataset-id-or-slug>
-civicdata snapshot <dataset-id-or-slug> --db history.sqlite
-civicdata history <dataset-id-or-slug> --provider canada-federal --db history.sqlite
+civicdata --help
 ```
 
-`search`, `inspect`, `assess` and `audit` query Canada's federal CKAN catalogue and require internet access. `verify` and `snapshot` also require internet access. `hash` and `history` operate offline. Use `python -m civicdata_sentinel` as an alternative to the `civicdata` command.
+## Quick start
+
+Search for a dataset and copy its `identifier` from the JSON response:
+
+```bash
+civicdata search "housing" --limit 3
+```
+
+For example, the following identifier was retrieved in the successful federal integration test on December 23, 2026. Catalogue records may change or disappear.
+
+```bash
+ID=ad17c1fe-ae10-45c3-8e8d-2dd69cc55759
+civicdata inspect "$ID"
+civicdata assess "$ID"
+civicdata verify "$ID"
+civicdata audit "$ID" > audit.json
+civicdata snapshot "$ID" --db history.sqlite
+# Repeat later to compare with the previous observation.
+civicdata snapshot "$ID" --db history.sqlite
+civicdata history "$ID" --provider canada-federal --db history.sqlite --limit 20
+```
+
+Use `python -m civicdata_sentinel` as an alternative to the installed command.
+
+## CLI reference
+
+All commands emit JSON to standard output. Errors are reported to standard error. There is no separate human-readable report format yet.
+
+| Command | Arguments | Purpose | Network |
+| --- | --- | --- | --- |
+| `search` | query, `--limit` (default 10, range 1–100) | Discover federal datasets | Yes |
+| `inspect` | identifier | Retrieve normalized metadata | Yes |
+| `assess` | identifier | Calculate metadata-v1 score | Yes |
+| `verify` | identifier | Probe resources and calculate verified-v2 score | Yes |
+| `audit` | identifier | Generate timestamped metadata audit JSON | Yes |
+| `snapshot` | identifier, required `--db` | Save metadata and compare with previous observation | Yes |
+| `history` | identifier, required `--provider`, required `--db`, `--limit` (default 20) | Read stored observations, newest first | No |
+| `hash` | local file path | Calculate file SHA-256 | No |
+
+Use the canonical dataset identifier for offline history, even if a slug was used to retrieve the dataset. The federal provider key is `canada-federal`. A failed resource probe is a report finding, not by itself a nonzero CLI exit status.
+
+## Integrity scoring methodology
+
+Scores range from 0 to 100. Both methods use the same default weights:
+
+| Component | Weight | metadata-v1 | verified-v2 |
+| --- | ---: | --- | --- |
+| Completeness | 40% | Fraction of six populated fields: identifier, title, description, publisher, licence ID and modification date | Same |
+| Accessibility | 30% | Fraction of resource URLs beginning with HTTP(S) | Fraction of resource probes returning successful HTTP status |
+| Freshness | 30% | Linear decline from 1 to 0 over 365 days since metadata modification | Same |
+
+Missing, unparseable or future modification dates score zero for freshness. Datasets with no resources score zero for accessibility. Components are rounded to four decimal places and the weighted score to two. The metadata API supports custom weights and freshness thresholds; verified-v2 currently uses defaults.
+
+These are heuristic catalogue quality signals, not certifications of factual accuracy, legal compliance, update frequency or data completeness.
+
+### Resource verification
+
+Each resource is probed sequentially with HEAD, falling back to a ranged GET for HTTP 403, 405 or 501. The default timeout passed to each network request is 10 seconds, not a hard overall dataset deadline. The implementation does not read the response body. It records status, availability, elapsed milliseconds, reported content type and errors.
+
+A successful response does not establish that the returned file is valid or matches its declared format. Content-type mismatch detection, retry policies and rate limiting are not implemented. Use trusted catalogue URLs only: this is not an SSRF-safe public probing service.
+
+## Historical monitoring
+
+SQLite stores normalized metadata, provider, canonical dataset identifier, UTC observation time, sequence and SHA-256 fingerprint. Every observation is retained, including unchanged observations. The first snapshot returns a null change report; later snapshots compare against the previous stored observation.
+
+Change reports contain before/after metadata fields and added, removed and modified resource identifiers. Resource ordering is ignored in comparisons, although it can affect the metadata fingerprint. Resources must have unique, nonempty identifiers for comparison.
+
+Snapshots track metadata, not file bytes or resource probe results. Verification and snapshot commands are separate operations. Retain and back up the local SQLite file to preserve history. Continuous collection and public dashboards are not yet deployed.
 
 ## Python API
 
 ```python
-from civicdata_sentinel.providers import FederalCanadaProvider
-from civicdata_sentinel.integrity import assess_metadata
 from civicdata_sentinel.audit import create_audit_record, verify_audit_record
+from civicdata_sentinel.changes import compare_snapshots
+from civicdata_sentinel.history import SnapshotStore
+from civicdata_sentinel.integrity import assess_metadata
+from civicdata_sentinel.monitor import assess_resources
+from civicdata_sentinel.providers import FederalCanadaProvider
 
 provider = FederalCanadaProvider()
-datasets = provider.search("housing", limit=3)
-if datasets:
-    dataset = provider.get_dataset(datasets[0].identifier)
-    assessment = assess_metadata(dataset)
+results = provider.search("housing", limit=3)
+if results:
+    dataset = provider.get_dataset(results[0].identifier)
+    print(assess_metadata(dataset).score)
+    print(assess_resources(dataset)["score"])
+
+    store = SnapshotStore("history.sqlite")
+    previous = store.latest(dataset.provider, dataset.identifier)
+    current = store.record(dataset)
+    if previous is not None:
+        print(compare_snapshots(previous, current).changed)
+
     record = create_audit_record(dataset)
-    print(dataset.title, assessment.score, verify_audit_record(record))
+    print(verify_audit_record(record))
 ```
 
-## Design
+## Architecture
 
-| Component | Implementation |
+| Module | Responsibility |
 | --- | --- |
-| Provider interface | `DatasetProvider` abstract contract for catalogue integrations |
-| Federal integration | CKAN Action API v3 against `open.canada.ca/data/en` |
-| Metadata model | Normalized dataset and resource dataclasses with original raw fields accessible to Python callers |
-| Integrity metrics | Explicit completeness (40%), resource URL syntax (30%) and metadata age (30%) weighting |
-| Fingerprinting | SHA-256 for bytes, local files and deterministic JSON |
-| Audit | Dated records with separate metadata and whole-record SHA-256 digests |
-| Verified scoring | HTTP availability, status, elapsed time and content type; same weights as metadata scoring |
-| History | SQLite observations with SHA-256 fingerprints and metadata/resource differences |
-| CLI | Search, inspect, assess, audit, hash, verify, snapshot and history |
-| Quality gates | Pytest, Ruff and GitHub Actions across three Python versions |
+| `providers` | Provider contract and federal CKAN adapter |
+| `models` | Normalized dataset and resource dataclasses |
+| `integrity` | Metadata-only scoring |
+| `resources` | HTTP resource probes |
+| `monitor` | Verified availability scoring |
+| `history` | SQLite observation persistence |
+| `changes` | Metadata and resource comparison |
+| `fingerprint`, `audit` | Deterministic JSON/file hashes and audit records |
+| `cli` | JSON command-line interface |
 
-Scores range from 0 to 100. The freshness threshold defaults to 365 days: an old metadata timestamp does not necessarily mean the dataset is inaccurate. The provider uses Python's standard library, with no paid service dependencies.
+Audit hashes support integrity comparisons against trusted copies; they are not digital signatures and do not independently authenticate the producer.
 
-## Monitoring limitations
-
-Resource probes use HEAD with a ranged GET fallback, do not read dataset bodies, and measure reachability at observation time only. Use trusted catalogue URLs; the probe is not designed as an SSRF-safe public service. Snapshot comparisons detect normalized metadata changes, not changes in downloadable file contents. SQLite files are local and must be retained to accumulate history.
-
-## Roadmap
-
-- Provincial and municipal adapters with provider-specific normalization.
-- Rate limiting, content-type mismatch signals and file-content/schema change detection.
-- Continuous historical monitoring and public reports.
-- Accessible public documentation and a GitHub Pages demonstration.
-- Reproducibility documentation, security hardening and public package release.
-
-## Development
+## Testing and live verification
 
 ```bash
 python -m pip install -e '.[dev]'
 ruff check .
 pytest -q
+python scripts/live_smoke.py
 ```
 
-Unit tests mock catalogue responses. Successful unit tests **do not guarantee** the federal endpoint is currently reachable. A separate [Federal API smoke workflow](https://github.com/jonkollari/civicdata-sentinel/actions/workflows/live.yml) checks real catalogue search, retrieval and audit verification. Its result is independent of unit-test CI. Run locally with `python scripts/live_smoke.py` after installation.
+[CI](https://github.com/jonkollari/civicdata-sentinel/actions/workflows/ci.yml) runs linting and offline regression tests on Python 3.10, 3.12 and 3.13. The separate [federal API smoke workflow](https://github.com/jonkollari/civicdata-sentinel/actions/workflows/live.yml) runs weekly, on relevant pushes and manually. It checks real search, dataset retrieval, metadata scoring and audit verification, not live resource reachability.
+
+The [December 23, 2026 smoke run](https://github.com/jonkollari/civicdata-sentinel/actions/runs/51456900683) successfully retrieved *Preliminary housing starts* (15 listed resources), produced a metadata score of 91.92 and verified its audit record. This is a historical observation, not a current availability guarantee.
+
+## Roadmap
+
+- Automated monitoring with persistent observations and public reports.
+- Human-readable reports, rate limiting and content-type mismatch detection.
+- Downloaded file-content and schema change detection.
+- Provincial and municipal catalogue adapters.
+- Public dashboard and documentation via GitHub Pages.
+- Security hardening and public package release.
 
 ## Licence and maintainer
 
-MIT © Jon Kollari. See [LICENSE](LICENSE). Project by **[Jon Kollari](https://github.com/jonkollari)**. Contributions and substantive bug reports are welcome via [GitHub Issues](https://github.com/jonkollari/civicdata-sentinel/issues).
+MIT © Jon Kollari. See [LICENSE](LICENSE). Contributions and bug reports are welcome via [GitHub Issues](https://github.com/jonkollari/civicdata-sentinel/issues).
