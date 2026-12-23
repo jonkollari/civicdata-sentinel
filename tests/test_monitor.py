@@ -1,0 +1,45 @@
+import json
+from unittest.mock import patch
+
+from civicdata_sentinel.cli import main
+from civicdata_sentinel.models import DatasetMetadata, ResourceMetadata
+from civicdata_sentinel.monitor import assess_resources
+from civicdata_sentinel.resources import ResourceCheck
+
+
+def test_verified_accessibility():
+    dataset = DatasetMetadata("d", "Title", "p", resources=(
+        ResourceMetadata("a", "A", "https://example.org/a"),
+        ResourceMetadata("b", "B", "https://example.org/b"),
+    ))
+    with patch("civicdata_sentinel.monitor.verify_resource", side_effect=[
+        ResourceCheck("a", dataset.resources[0].url, 200, True, 10),
+        ResourceCheck("b", dataset.resources[1].url, 404, False, 20),
+    ]):
+        report = assess_resources(dataset)
+    assert report["method"] == "verified-v2"
+    assert report["components"]["accessibility"] == 0.5
+    assert len(report["resources"]) == 2
+
+
+def test_empty_resources():
+    report = assess_resources(DatasetMetadata("d", "Title", "p"))
+    assert report["components"]["accessibility"] == 0
+    assert report["resources"] == []
+
+
+def test_snapshot_and_offline_history(tmp_path, capsys):
+    db = str(tmp_path / "history.sqlite")
+    with patch("civicdata_sentinel.cli.FederalCanadaProvider") as provider:
+        provider.return_value.get_dataset.side_effect = [
+            DatasetMetadata("d", "Old", "p"),
+            DatasetMetadata("d", "New", "p"),
+        ]
+        assert main(["snapshot", "d", "--db", db]) == 0
+        assert json.loads(capsys.readouterr().out)["changes"] is None
+        assert main(["snapshot", "d", "--db", db]) == 0
+        report = json.loads(capsys.readouterr().out)
+        assert report["changes"]["metadata_changes"][0]["after"] == "New"
+        assert main(["history", "d", "--provider", "p", "--db", db]) == 0
+        assert len(json.loads(capsys.readouterr().out)) == 2
+        assert provider.call_count == 2
