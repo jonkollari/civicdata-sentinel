@@ -6,7 +6,7 @@
 
 CivicData Sentinel is an open-source Python toolkit for inspecting government open-data catalogue metadata, assessing documented quality signals and generating tamper-evident provenance records. Created and maintained by **[Jon Kollari](https://github.com/jonkollari)**.
 
-> **Status:** Early development (v0.1.0). Metadata scoring is a heuristic, not an assessment of a dataset's factual correctness or legal compliance. Resource accessibility currently checks URL syntax, **not** live availability. Cryptographic hashes detect changes when compared against a trusted copy; they do not independently prove who produced a record.
+> **Status:** Early development (v0.1.0). Metadata scoring is a heuristic, not an assessment of a dataset's factual correctness or legal compliance. The default metadata score checks URL syntax; the separate verified score probes live resource availability. Cryptographic hashes detect changes when compared against a trusted copy; they do not independently prove who produced a record.
 
 ## Quick start
 
@@ -21,9 +21,12 @@ civicdata inspect <dataset-id-or-slug>
 civicdata assess <dataset-id-or-slug>
 civicdata audit <dataset-id-or-slug> > audit.json
 civicdata hash data.csv
+civicdata verify <dataset-id-or-slug>
+civicdata snapshot <dataset-id-or-slug> --db history.sqlite
+civicdata history <dataset-id-or-slug> --provider canada-federal --db history.sqlite
 ```
 
-`search`, `inspect`, `assess` and `audit` query Canada's federal CKAN catalogue and require internet access. `hash` operates offline. Use `python -m civicdata_sentinel` as an alternative to the `civicdata` command.
+`search`, `inspect`, `assess` and `audit` query Canada's federal CKAN catalogue and require internet access. `verify` and `snapshot` also require internet access. `hash` and `history` operate offline. Use `python -m civicdata_sentinel` as an alternative to the `civicdata` command.
 
 ## Python API
 
@@ -51,16 +54,22 @@ if datasets:
 | Integrity metrics | Explicit completeness (40%), resource URL syntax (30%) and metadata age (30%) weighting |
 | Fingerprinting | SHA-256 for bytes, local files and deterministic JSON |
 | Audit | Dated records with separate metadata and whole-record SHA-256 digests |
-| CLI | Search, inspect, assess, audit and local file hash |
+| Verified scoring | HTTP availability, status, elapsed time and content type; same weights as metadata scoring |
+| History | SQLite observations with SHA-256 fingerprints and metadata/resource differences |
+| CLI | Search, inspect, assess, audit, hash, verify, snapshot and history |
 | Quality gates | Pytest, Ruff and GitHub Actions across three Python versions |
 
 Scores range from 0 to 100. The freshness threshold defaults to 365 days: an old metadata timestamp does not necessarily mean the dataset is inaccurate. The provider uses Python's standard library, with no paid service dependencies.
 
+## Monitoring limitations
+
+Resource probes use HEAD with a ranged GET fallback, do not read dataset bodies, and measure reachability at observation time only. Use trusted catalogue URLs; the probe is not designed as an SSRF-safe public service. Snapshot comparisons detect normalized metadata changes, not changes in downloadable file contents. SQLite files are local and must be retained to accumulate history.
+
 ## Roadmap
 
 - Provincial and municipal adapters with provider-specific normalization.
-- HTTP resource reachability checks, explicit timeouts and rate limiting.
-- Snapshot comparisons, schema changes and historical monitoring.
+- Rate limiting, content-type mismatch signals and file-content/schema change detection.
+- Continuous historical monitoring and public reports.
 - Accessible public documentation and a GitHub Pages demonstration.
 - Reproducibility documentation, security hardening and public package release.
 
@@ -72,7 +81,7 @@ ruff check .
 pytest -q
 ```
 
-Unit tests mock catalogue responses. Successful unit tests **do not guarantee** the federal endpoint is currently reachable. External integration checks will be added separately.
+Unit tests mock catalogue responses. Successful unit tests **do not guarantee** the federal endpoint is currently reachable. A separate [Federal API smoke workflow](https://github.com/jonkollari/civicdata-sentinel/actions/workflows/live.yml) checks real catalogue search, retrieval and audit verification. Its result is independent of unit-test CI. Run locally with `python scripts/live_smoke.py` after installation.
 
 ## Licence and maintainer
 
