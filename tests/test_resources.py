@@ -51,3 +51,15 @@ def test_invalid_scheme():
     with patch("civicdata_sentinel.resources.urlopen") as opener:
         assert not verify_resource(resource("file:///etc/passwd")).available
         opener.assert_not_called()
+
+
+def test_fallback_network_error_does_not_report_head_status():
+    with patch("civicdata_sentinel.resources.urlopen", side_effect=[
+        HTTPError("https://example.org", 405, "Method not allowed", {}, None),
+        URLError("offline"),
+    ]) as opener:
+        result = verify_resource(resource())
+    assert opener.call_count == 2
+    assert not result.available
+    assert result.status is None
+    assert "offline" in result.error
