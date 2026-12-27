@@ -62,10 +62,22 @@ def test_build_only_web_assets(tmp_path):
     for name, report in [("latest.json", latest), ("summary.json", summary)]:
         (data / name).write_text(json.dumps(report))
     (data / "history.sqlite").write_bytes(b"not public dashboard content")
-    for name in ("style.css", "filter.js"):
+    for name in ("style.css", "filter.js", "about.html"):
         (assets / name).write_text("test")
     output = tmp_path / "site"
     build(data, output, assets, "abc123", "2026-12-27")
     assert {path.name for path in output.iterdir()} == {
-        "index.html", "style.css", "filter.js", "robots.txt", "sitemap.xml"
+        "index.html", "style.css", "filter.js", "robots.txt", "sitemap.xml", "about.html"
     }
+
+    assert f"{SITE}about.html" in (output / "sitemap.xml").read_text()
+    assert (output / "about.html").read_text() == "test"
+
+
+def test_developer_identity():
+    latest, summary = reports()
+    page = render(latest, summary, "abc123", "2026-12-27")
+    schema = json.loads(page.split('<script type="application/ld+json">')[1].split("</script>")[0])
+    assert schema["author"]["name"] == "Jon Kollari"
+    assert schema["author"]["url"] == SITE + "about.html"
+    assert 'href="about.html"' in page
