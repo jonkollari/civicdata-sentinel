@@ -152,6 +152,16 @@ python scripts/live_smoke.py
 
 The [December 23, 2026 smoke run](https://github.com/jonkollari/civicdata-sentinel/actions/runs/51456900683) successfully retrieved *Preliminary housing starts* (15 listed resources), produced a metadata score of 91.92 and verified its audit record. This is a historical observation, not a current availability guarantee.
 
+## Watchlist collection
+
+Run a bounded batch of federal metadata observations using the included starter watchlist:
+
+```bash
+python scripts/collect_watchlist.py --watchlist watchlist.json --db history.sqlite --output report.json
+```
+
+The watchlist is a JSON array of up to 50 dataset identifiers. Successful observations persist even if another target fails. The JSON report includes metadata scores, fingerprints, change details and per-target errors; the script exits nonzero if any target fails. This is a manual collection runner, not yet a scheduled persistent monitoring service.
+
 ## Roadmap
 
 - Automated monitoring with persistent observations and public reports.
