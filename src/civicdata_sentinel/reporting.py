@@ -2,6 +2,7 @@
 
 import sqlite3
 from contextlib import closing
+from itertools import pairwise
 from pathlib import Path
 
 from .changes import compare_snapshots
@@ -22,7 +23,7 @@ def summarize(path: Path, latest: dict) -> dict:
         records = store.history(provider, identifier, limit=count)[::-1]
         changed = 0
         invalid = 0
-        for before, after in zip(records, records[1:]):
+        for before, after in pairwise(records):
             try:
                 changed += compare_snapshots(before, after).changed
             except ValueError:

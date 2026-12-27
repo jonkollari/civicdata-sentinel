@@ -1,0 +1,62 @@
+name: Public dashboard
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'dashboard/**'
+      - 'scripts/build_dashboard.py'
+      - 'src/civicdata_sentinel/dashboard.py'
+      - '.github/workflows/pages.yml'
+  workflow_run:
+    workflows: ["Daily catalogue monitoring"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-dashboard
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: monitoring-data
+          path: monitoring
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build from monitoring revision
+        run: |
+          PYTHONPATH=src python scripts/build_dashboard.py --data monitoring --output _site \
+            --revision "$(git -C monitoring rev-parse HEAD)" \
+            --published-at "$(git -C monitoring log -1 --format=%cI)"
+          test -s _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
