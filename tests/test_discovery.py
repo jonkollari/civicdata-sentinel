@@ -29,3 +29,12 @@ def test_discovery_handles_provider_errors():
 def test_discovery_validates_limit():
     with pytest.raises(ValueError):
         discover(per_topic=0)
+
+
+def test_discovery_queries_expanded_subjects():
+    provider = Mock()
+    provider.search.return_value = []
+    discover(provider=provider)
+    queries = {call.args[0] for call in provider.search.call_args_list}
+    assert {"air quality", "topographic data", "hydrometric data", "labour force survey"} <= queries
+    assert provider.search.call_count == len(TOPICS)
