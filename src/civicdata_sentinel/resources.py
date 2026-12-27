@@ -35,6 +35,7 @@ def verify_resource(resource: ResourceMetadata, *, timeout: float = 10) -> Resou
         if parsed.scheme not in ("http", "https") or not parsed.hostname:
             raise ValueError("Expected an HTTP(S) resource URL")
         for method in ("HEAD", "GET"):
+            status = None
             headers = {"User-Agent": "CivicData-Sentinel/0.1"}
             if method == "GET":
                 headers["Range"] = "bytes=0-0"
