@@ -127,6 +127,8 @@ def build(data: Path, output: Path, assets: Path, revision: str, published_at: s
     (output / "index.html").write_text(page, encoding="utf-8")
     for name in ("style.css", "filter.js", "about.html"):
         (output / name).write_bytes((assets / name).read_bytes())
+    for verification in assets.glob("google*.html"):
+        (output / verification.name).write_bytes(verification.read_bytes())
     (output / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
     (output / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n'
