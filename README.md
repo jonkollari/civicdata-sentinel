@@ -170,7 +170,7 @@ The watchlist is a JSON array of up to 50 dataset identifiers. Successful observ
 python scripts/discover_watchlist.py --output candidates.json
 ```
 
-Discovery searches six federal catalogue topics and selects up to two unique candidates per topic by default, requiring an identifier, title and listed resources. Catalogue search ranking is not a guarantee of relevance or quality. Review the candidate report before adding identifiers to the monitored watchlist. The separate Watchlist discovery workflow produces the same report as a downloadable artifact.
+Discovery searches ten federal catalogue topics (housing, population, transportation, climate, economy, infrastructure, environment, geospatial, water and labour) and selects up to two unique candidates per topic by default, requiring an identifier, title and listed resources. Catalogue search ranking is not a guarantee of relevance or quality. Review the candidate report before adding identifiers to the monitored watchlist. The separate Watchlist discovery workflow produces the same report as a downloadable artifact.
 
 ## Scheduled monitoring
 
