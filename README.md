@@ -94,7 +94,7 @@ SQLite stores normalized metadata, provider, canonical dataset identifier, UTC o
 
 Change reports contain before/after metadata fields and added, removed and modified resource identifiers. Resource ordering is ignored in comparisons, although it can affect the metadata fingerprint. Resources must have unique, nonempty identifiers for comparison.
 
-Snapshots track metadata, not file bytes or resource probe results. Verification and snapshot commands are separate operations. Retain and back up the local SQLite file to preserve history. Continuous collection and public dashboards are not yet deployed.
+Snapshots track metadata, not file bytes or resource probe results. Verification and snapshot commands are separate operations. Retain and back up the local SQLite file to preserve history. A scheduled collection workflow is configured; public dashboards are not yet deployed.
 
 ## Python API
 
@@ -160,7 +160,7 @@ Run a bounded batch of federal metadata observations using the included starter 
 python scripts/collect_watchlist.py --watchlist watchlist.json --db history.sqlite --output report.json
 ```
 
-The watchlist is a JSON array of up to 50 dataset identifiers. Successful observations persist even if another target fails. The JSON report includes metadata scores, fingerprints, change details and per-target errors; the script exits nonzero if any target fails. This is a manual collection runner, not yet a scheduled persistent monitoring service.
+The watchlist is a JSON array of up to 50 dataset identifiers. Successful observations persist even if another target fails. The JSON report includes metadata scores, fingerprints, change details and per-target errors; the script exits nonzero if any target fails. The same runner is used by the daily monitoring workflow.
 
 ## Discover monitoring candidates
 
@@ -170,9 +170,15 @@ python scripts/discover_watchlist.py --output candidates.json
 
 Discovery searches six federal catalogue topics and selects up to two unique candidates per topic by default, requiring an identifier, title and listed resources. Catalogue search ranking is not a guarantee of relevance or quality. Review the candidate report before adding identifiers to the monitored watchlist. The separate Watchlist discovery workflow produces the same report as a downloadable artifact.
 
+## Scheduled monitoring
+
+The [daily monitoring workflow](https://github.com/jonkollari/civicdata-sentinel/actions/workflows/monitor.yml) runs at 14:37 UTC, on watchlist/workflow changes, and manually. It persists SQLite history and the latest JSON report on a dedicated `monitoring-data` branch. Partial successes are retained and collection failures remain visible in workflow status. Runs are serialized to avoid competing writes. GitHub scheduling and repository write permissions govern availability.
+
+The initial watchlist contains nine catalogue records discovered on December 27, 2026 across housing, population, transportation, climate, economy and infrastructure. Selection is based on catalogue titles and listed resources, not independent verification of update frequency or file contents.
+
 ## Roadmap
 
-- Automated monitoring with persistent observations and public reports.
+- Historical intelligence summaries and public reports.
 - Human-readable reports, rate limiting and content-type mismatch detection.
 - Downloaded file-content and schema change detection.
 - Provincial and municipal catalogue adapters.
