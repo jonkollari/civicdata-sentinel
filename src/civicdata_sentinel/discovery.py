@@ -9,6 +9,10 @@ TOPICS = {
     "climate": "climate normals",
     "economy": "gross domestic product",
     "infrastructure": "public infrastructure",
+    "environment": "air quality",
+    "geospatial": "topographic data",
+    "water": "hydrometric data",
+    "labour": "labour force survey",
 }
 
 
