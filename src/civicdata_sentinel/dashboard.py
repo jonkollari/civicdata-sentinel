@@ -7,6 +7,7 @@ from urllib.parse import quote
 
 SITE = "https://jonkollari.github.io/civicdata-sentinel/"
 REPO = "https://github.com/jonkollari/civicdata-sentinel"
+SOFTWARE_SCHEMA = json.loads("{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"CivicData Sentinel\",\"url\":\"https://jonkollari.github.io/civicdata-sentinel/\",\"applicationCategory\":\"DeveloperApplication\",\"operatingSystem\":\"Web\",\"author\":{\"@type\":\"Person\",\"@id\":\"https://jonkollari.github.io/civicdata-sentinel/about.html#jon-kollari\",\"name\":\"Jon Kollari\",\"url\":\"https://jonkollari.github.io/civicdata-sentinel/about.html\"},\"isAccessibleForFree\":true}")
 
 
 def esc(value):
@@ -87,6 +88,7 @@ def render(latest: dict, summary: dict, revision: str, published_at: str) -> str
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="{SITE}">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{json.dumps(SOFTWARE_SCHEMA)}</script>
 <script src="filter.js" defer></script>
 </head>
 <body>
@@ -96,7 +98,7 @@ def render(latest: dict, summary: dict, revision: str, published_at: str) -> str
 <main id="main">
 <section class="hero"><p class="eyebrow">CANADIAN OPEN DATA · FEDERAL CATALOGUE</p>
 <h1>Public data, under observation.</h1>
-<p>Track metadata quality and changes across a curated watchlist of Government of Canada datasets. An independent, open-source project by <a href="https://github.com/jonkollari">Jon Kollari</a>.</p>
+<p>Track metadata quality and changes across a curated watchlist of Government of Canada datasets. An independent, open-source project by <a href="about.html">Jon Kollari</a>.</p>
 <div class="stamp">Monitoring revision: <time>{esc(published_at)}</time> · <a href="{REPO}/commit/{esc(revision)}">{esc(revision[:12])}</a></div>
 <p class="muted">Latest successful observation: {last_text}. Daily scheduled collection; timestamps are UTC.</p></section>
 <section class="metrics" aria-label="Monitoring overview">{metrics}</section>
@@ -111,7 +113,7 @@ def render(latest: dict, summary: dict, revision: str, published_at: str) -> str
 <section class="method"><div><h2>How scores work</h2><p>Metadata-v1 uses completeness (40%), listed HTTP(S) resource URLs (30%), and metadata freshness (30%, declining over 365 days). Scores are heuristic signals, not a certification of accuracy, file accessibility or data update frequency.</p></div>
 <div><h2>Evidence &amp; reproducibility</h2><p>Each snapshot records catalogue metadata and a SHA-256 fingerprint. Changes compare successive observations; the first observation is a baseline, not a change. This dashboard covers a selected watchlist, not the entire federal catalogue.</p>
 <p><a href="{raw}latest.json">Latest observations (JSON)</a> · <a href="{raw}summary.json">History summary (JSON)</a> · <a href="{REPO}#integrity-scoring-methodology">Full methodology</a></p></div></section>
-</main><footer>Independent project by <a href="https://github.com/jonkollari">Jon Kollari</a> · <a href="{REPO}/blob/main/LICENSE">MIT licence</a> · Not affiliated with the Government of Canada.</footer>
+</main><footer>Independent project by <a href="about.html">Jon Kollari</a> · <a href="{REPO}/blob/main/LICENSE">MIT licence</a> · Not affiliated with the Government of Canada.</footer>
 </body></html>
 """
 
@@ -123,11 +125,11 @@ def build(data: Path, output: Path, assets: Path, revision: str, published_at: s
     page = render(latest, summary, revision, published_at)
     output.mkdir(parents=True, exist_ok=True)
     (output / "index.html").write_text(page, encoding="utf-8")
-    for name in ("style.css", "filter.js"):
+    for name in ("style.css", "filter.js", "about.html"):
         (output / name).write_bytes((assets / name).read_bytes())
     (output / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
     (output / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        f'<url><loc>{SITE}</loc></url></urlset>\n', encoding="utf-8"
+        f'<url><loc>{SITE}</loc></url><url><loc>{SITE}about.html</loc></url></urlset>\n', encoding="utf-8"
     )
