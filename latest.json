@@ -1,0 +1,200 @@
+{
+  "observations": [
+    {
+      "dataset_id": "ad17c1fe-ae10-45c3-8e8d-2dd69cc55759",
+      "title": "Preliminary housing starts",
+      "provider": "canada-federal",
+      "observed_at": "2026-12-27T13:26:08.119307+00:00",
+      "sha256": "54dfb3ae621b7a3d9d88367b5f60610195fb595062e9a4cae79d89c392c220b1",
+      "sequence": 1,
+      "assessment": {
+        "score": 91.62,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.7208
+        },
+        "findings": [],
+        "measured_at": "2026-12-27T13:26:08.122068+00:00",
+        "method": "metadata-v1"
+      },
+      "changed": null,
+      "changes": null
+    },
+    {
+      "dataset_id": "a1361030-c554-4bf1-83fb-42392c03e1da",
+      "title": "Housing starts, all areas, Canada and provinces",
+      "provider": "canada-federal",
+      "observed_at": "2026-12-27T13:26:08.332402+00:00",
+      "sha256": "aab7b30ef6025b667870903051535471e3ee2d01c61e8038283e058f126a6278",
+      "sequence": 2,
+      "assessment": {
+        "score": 91.62,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.7208
+        },
+        "findings": [],
+        "measured_at": "2026-12-27T13:26:08.334470+00:00",
+        "method": "metadata-v1"
+      },
+      "changed": null,
+      "changes": null
+    },
+    {
+      "dataset_id": "ec690886-687d-4d59-9b1b-51311435d344",
+      "title": "Population estimates, quarterly",
+      "provider": "canada-federal",
+      "observed_at": "2026-12-27T13:26:08.553395+00:00",
+      "sha256": "f753ea9158738bc44fa31daab8483054b91c5e961034c7b3caa6c4747e9e2b1f",
+      "sequence": 3,
+      "assessment": {
+        "score": 99.1,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.9699
+        },
+        "findings": [],
+        "measured_at": "2026-12-27T13:26:08.555953+00:00",
+        "method": "metadata-v1"
+      },
+      "changed": null,
+      "changes": null
+    },
+    {
+      "dataset_id": "86c5737d-df2c-5df6-b193-7dc6507c3fe9",
+      "title": "Water Transportation Infrastructure",
+      "provider": "canada-federal",
+      "observed_at": "2026-12-27T13:26:08.783405+00:00",
+      "sha256": "255dd6de3e55141c0936cef6a1aee364fa6615a8179c8c0f1538bbcd961d10e7",
+      "sequence": 4,
+      "assessment": {
+        "score": 70.0,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.0
+        },
+        "findings": [
+          "Metadata modification date exceeds freshness threshold"
+        ],
+        "measured_at": "2026-12-27T13:26:08.785636+00:00",
+        "method": "metadata-v1"
+      },
+      "changed": null,
+      "changes": null
+    },
+    {
+      "dataset_id": "02560867-f60c-40ec-abf0-bb14ab126b5c",
+      "title": "Departures of temperature and precipitation from normals",
+      "provider": "canada-federal",
+      "observed_at": "2026-12-27T13:26:08.989027+00:00",
+      "sha256": "50905f56e5e9daf701cdef49a16ea4aaa2747a74041a6c80ff59272a5e0764e3",
+      "sequence": 5,
+      "assessment": {
+        "score": 70.0,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.0
+        },
+        "findings": [
+          "Metadata modification date exceeds freshness threshold"
+        ],
+        "measured_at": "2026-12-27T13:26:08.991297+00:00",
+        "method": "metadata-v1"
+      },
+      "changed": null,
+      "changes": null
+    },
+    {
+      "dataset_id": "51dbf91e-509c-437b-ab9e-eca6d0bf6fa8",
+      "title": "Climate Data Products",
+      "provider": "canada-federal",
+      "observed_at": "2026-12-27T13:26:09.216186+00:00",
+      "sha256": "86652a1448c20a1fb0c39b1ef74bc15eb06000feae29e752d435272553231423",
+      "sequence": 6,
+      "assessment": {
+        "score": 70.0,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.0
+        },
+        "findings": [
+          "Metadata modification date exceeds freshness threshold"
+        ],
+        "measured_at": "2026-12-27T13:26:09.218685+00:00",
+        "method": "metadata-v1"
+      },
+      "changed": null,
+      "changes": null
+    },
+    {
+      "dataset_id": "024d22a9-8def-4b82-903e-83ae19313ea8",
+      "title": "Gross domestic product, income-based, quarterly",
+      "provider": "canada-federal",
+      "observed_at": "2026-12-27T13:26:09.467550+00:00",
+      "sha256": "3e7222b7161584abd450ace0bc175858edb91237a2384e592967820ba76e1ae0",
+      "sequence": 7,
+      "assessment": {
+        "score": 97.78,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.9261
+        },
+        "findings": [],
+        "measured_at": "2026-12-27T13:26:09.470204+00:00",
+        "method": "metadata-v1"
+      },
+      "changed": null,
+      "changes": null
+    },
+    {
+      "dataset_id": "3d6e5aea-74d3-46bd-a72d-3eaf9df10d7f",
+      "title": "Gross domestic product price indexes, quarterly",
+      "provider": "canada-federal",
+      "observed_at": "2026-12-27T13:26:09.694649+00:00",
+      "sha256": "a19c0040f8c53d22ae73836b9d1e35d74bdf6a33d6af587b672d7a3bda3d34ae",
+      "sequence": 8,
+      "assessment": {
+        "score": 97.78,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.9261
+        },
+        "findings": [],
+        "measured_at": "2026-12-27T13:26:09.696478+00:00",
+        "method": "metadata-v1"
+      },
+      "changed": null,
+      "changes": null
+    },
+    {
+      "dataset_id": "6618565d-4e57-47ef-b7b4-d75e109fdf4f",
+      "title": "Inventory of core public infrastructure assets",
+      "provider": "canada-federal",
+      "observed_at": "2026-12-27T13:26:09.893429+00:00",
+      "sha256": "680c77c6eb510e961058219c6837186c35d4bdaa86e599e169a84329a320ebe2",
+      "sequence": 9,
+      "assessment": {
+        "score": 95.23,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.841
+        },
+        "findings": [],
+        "measured_at": "2026-12-27T13:26:09.896295+00:00",
+        "method": "metadata-v1"
+      },
+      "changed": null,
+      "changes": null
+    }
+  ],
+  "errors": []
+}
