@@ -44,10 +44,11 @@ jobs:
           status=$?
           set -e
           test -s observations/latest.json
+          python scripts/report_history.py --db observations/history.sqlite --latest observations/latest.json --output observations/summary.json
           cd observations
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add history.sqlite latest.json
+          git add history.sqlite latest.json summary.json
           if ! git diff --cached --quiet; then
             git commit -m "Record federal catalogue observations"
           fi

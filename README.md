@@ -176,9 +176,17 @@ The [daily monitoring workflow](https://github.com/jonkollari/civicdata-sentinel
 
 The initial watchlist contains nine catalogue records discovered on December 27, 2026 across housing, population, transportation, climate, economy and infrastructure. Selection is based on catalogue titles and listed resources, not independent verification of update frequency or file contents.
 
+## Historical intelligence reports
+
+Daily monitoring also generates `summary.json` on the monitoring-data branch, containing observation counts, first and last observation dates, comparable and changed transitions, latest mean metadata score and catalogue findings. Initial observations do not count as changes. The mean covers successful observations from the latest run only; failed targets are reported separately.
+
+```bash
+python scripts/report_history.py --db history.sqlite --latest latest.json --output summary.json
+```
+
 ## Roadmap
 
-- Historical intelligence summaries and public reports.
+- Public dashboard and richer historical trend visualization.
 - Human-readable reports, rate limiting and content-type mismatch detection.
 - Downloaded file-content and schema change detection.
 - Provincial and municipal catalogue adapters.
