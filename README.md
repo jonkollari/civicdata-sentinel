@@ -7,6 +7,8 @@
 
 CivicData Sentinel is an open-source Python toolkit for evaluating government open-data catalogue metadata, checking resource reachability, tracking historical changes and producing reproducible audit records. Created and maintained by **[Jon Kollari](https://github.com/jonkollari)**.
 
+**[Public monitoring dashboard](https://jonkollari.github.io/civicdata-sentinel/)** — catalogue quality, changes, findings and links to the underlying monitoring reports.
+
 Current development version: **0.1.0**. Python 3.10+; no third-party runtime dependencies. The federal catalogue is the currently implemented provider.
 
 ## What it does
@@ -94,7 +96,7 @@ SQLite stores normalized metadata, provider, canonical dataset identifier, UTC o
 
 Change reports contain before/after metadata fields and added, removed and modified resource identifiers. Resource ordering is ignored in comparisons, although it can affect the metadata fingerprint. Resources must have unique, nonempty identifiers for comparison.
 
-Snapshots track metadata, not file bytes or resource probe results. Verification and snapshot commands are separate operations. Retain and back up the local SQLite file to preserve history. A scheduled collection workflow is configured; public dashboards are not yet deployed.
+Snapshots track metadata, not file bytes or resource probe results. Verification and snapshot commands are separate operations. Retain and back up the local SQLite file to preserve history. A scheduled collection workflow persists public monitoring reports.
 
 ## Python API
 
@@ -184,13 +186,25 @@ Daily monitoring also generates `summary.json` on the monitoring-data branch, co
 python scripts/report_history.py --db history.sqlite --latest latest.json --output summary.json
 ```
 
+## Public dashboard
+
+The static dashboard is built from a single revision of `monitoring-data` after monitoring runs (including partial failures), on dashboard code changes, and manually. It publishes via the GitHub Pages Actions workflow, with no external runtime dependencies. Select **GitHub Actions** as the Pages source in repository settings to enable deployment.
+
+The page is server-generated HTML with canonical metadata, a sitemap, searchable dataset history, collection errors and revision-pinned evidence links. Scores are metadata-v1 only; this is not a verified-resource availability dashboard.
+
+To preview locally, check out the monitoring branch in a separate directory and run:
+
+```bash
+PYTHONPATH=src python scripts/build_dashboard.py --data /path/to/monitoring-data --output _site --revision <commit-sha> --published-at <commit-date>
+python -m http.server --directory _site 8000
+```
+
 ## Roadmap
 
-- Public dashboard and richer historical trend visualization.
+- Richer historical trend visualization.
 - Human-readable reports, rate limiting and content-type mismatch detection.
 - Downloaded file-content and schema change detection.
 - Provincial and municipal catalogue adapters.
-- Public dashboard and documentation via GitHub Pages.
 - Security hardening and public package release.
 
 ## Licence and maintainer
