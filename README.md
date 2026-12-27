@@ -162,6 +162,14 @@ python scripts/collect_watchlist.py --watchlist watchlist.json --db history.sqli
 
 The watchlist is a JSON array of up to 50 dataset identifiers. Successful observations persist even if another target fails. The JSON report includes metadata scores, fingerprints, change details and per-target errors; the script exits nonzero if any target fails. This is a manual collection runner, not yet a scheduled persistent monitoring service.
 
+## Discover monitoring candidates
+
+```bash
+python scripts/discover_watchlist.py --output candidates.json
+```
+
+Discovery searches six federal catalogue topics and selects up to two unique candidates per topic by default, requiring an identifier, title and listed resources. Catalogue search ranking is not a guarantee of relevance or quality. Review the candidate report before adding identifiers to the monitored watchlist. The separate Watchlist discovery workflow produces the same report as a downloadable artifact.
+
 ## Roadmap
 
 - Automated monitoring with persistent observations and public reports.
