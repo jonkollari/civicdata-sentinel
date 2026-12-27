@@ -64,12 +64,15 @@ def test_build_only_web_assets(tmp_path):
     (data / "history.sqlite").write_bytes(b"not public dashboard content")
     for name in ("style.css", "filter.js", "about.html"):
         (assets / name).write_text("test")
+    verification = "google055d15d4b75d118f.html"
+    (assets / verification).write_text("google-site-verification: " + verification)
     output = tmp_path / "site"
     build(data, output, assets, "abc123", "2026-12-27")
     assert {path.name for path in output.iterdir()} == {
-        "index.html", "style.css", "filter.js", "robots.txt", "sitemap.xml", "about.html"
+        "index.html", "style.css", "filter.js", "robots.txt", "sitemap.xml", "about.html", verification
     }
 
+    assert (output / verification).read_bytes() == (assets / verification).read_bytes()
     assert f"{SITE}about.html" in (output / "sitemap.xml").read_text()
     assert (output / "about.html").read_text() == "test"
 
