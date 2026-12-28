@@ -43,3 +43,17 @@ def test_snapshot_and_offline_history(tmp_path, capsys):
         assert main(["history", "d", "--provider", "p", "--db", db]) == 0
         assert len(json.loads(capsys.readouterr().out)) == 2
         assert provider.call_count == 2
+
+
+def test_resource_summary_distinguishes_failure_types():
+    resources = tuple(ResourceMetadata(str(i), "Data", "https://example.org/data") for i in range(4))
+    dataset = DatasetMetadata("d", "Title", "p", resources=resources)
+    checks = [ResourceCheck(r.identifier, r.url, status, status == 200, 10)
+              for r, status in zip(resources, (200, 404, None, 302))]
+    with patch("civicdata_sentinel.monitor.verify_resource", side_effect=checks):
+        report = assess_resources(dataset)
+    assert report["resource_summary"] == {
+        "total": 4, "available": 1, "http_errors": 1,
+        "no_http_response": 1, "other_failures": 1,
+    }
+    assert report["components"]["accessibility"] == 0.25
