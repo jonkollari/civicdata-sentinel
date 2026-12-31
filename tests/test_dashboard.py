@@ -84,3 +84,11 @@ def test_developer_identity():
     assert schema["author"]["name"] == "Jon Kollari"
     assert schema["author"]["url"] == SITE + "about.html"
     assert 'href="about.html"' in page
+
+
+def test_verified_availability_is_separate_from_metadata_score():
+    latest, summary = reports()
+    latest["observations"][0]["verification"] = {"resource_summary": {"total": 3, "available": 2}}
+    page = render(latest, summary, "abc123", "2026-12-27")
+    assert "Verified resource availability" in page
+    assert "2 / 3" in page and "85.00" in page
