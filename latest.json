@@ -1,59 +1,29 @@
 {
   "observations": [
     {
-      "dataset_id": "ad17c1fe-ae10-45c3-8e8d-2dd69cc55759",
-      "title": "Preliminary housing starts",
-      "provider": "canada-federal",
-      "observed_at": "2026-12-30T20:51:45.609610+00:00",
-      "sha256": "54dfb3ae621b7a3d9d88367b5f60610195fb595062e9a4cae79d89c392c220b1",
-      "sequence": 46,
-      "assessment": {
-        "score": 91.35,
-        "components": {
-          "completeness": 1.0,
-          "accessibility": 1.0,
-          "freshness": 0.7117
-        },
-        "findings": [],
-        "measured_at": "2026-12-30T20:51:45.616383+00:00",
-        "method": "metadata-v1"
-      },
-      "changed": false,
-      "changes": {
-        "provider": "canada-federal",
-        "dataset_id": "ad17c1fe-ae10-45c3-8e8d-2dd69cc55759",
-        "before_sequence": 37,
-        "after_sequence": 46,
-        "metadata_changes": [],
-        "added_resources": [],
-        "removed_resources": [],
-        "modified_resources": []
-      }
-    },
-    {
       "dataset_id": "a1361030-c554-4bf1-83fb-42392c03e1da",
       "title": "Housing starts, all areas, Canada and provinces",
       "provider": "canada-federal",
-      "observed_at": "2026-12-30T20:51:45.809515+00:00",
+      "observed_at": "2026-12-31T21:01:22.170598+00:00",
       "sha256": "aab7b30ef6025b667870903051535471e3ee2d01c61e8038283e058f126a6278",
-      "sequence": 47,
+      "sequence": 55,
       "assessment": {
-        "score": 91.35,
+        "score": 91.27,
         "components": {
           "completeness": 1.0,
           "accessibility": 1.0,
-          "freshness": 0.7117
+          "freshness": 0.7089
         },
         "findings": [],
-        "measured_at": "2026-12-30T20:51:45.811483+00:00",
+        "measured_at": "2026-12-31T21:01:22.218184+00:00",
         "method": "metadata-v1"
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "a1361030-c554-4bf1-83fb-42392c03e1da",
-        "before_sequence": 38,
-        "after_sequence": 47,
+        "before_sequence": 47,
+        "after_sequence": 55,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -64,26 +34,26 @@
       "dataset_id": "ec690886-687d-4d59-9b1b-51311435d344",
       "title": "Population estimates, quarterly",
       "provider": "canada-federal",
-      "observed_at": "2026-12-30T20:51:46.015970+00:00",
+      "observed_at": "2026-12-31T21:01:22.579986+00:00",
       "sha256": "f753ea9158738bc44fa31daab8483054b91c5e961034c7b3caa6c4747e9e2b1f",
-      "sequence": 48,
+      "sequence": 56,
       "assessment": {
-        "score": 98.82,
+        "score": 98.74,
         "components": {
           "completeness": 1.0,
           "accessibility": 1.0,
-          "freshness": 0.9608
+          "freshness": 0.9581
         },
         "findings": [],
-        "measured_at": "2026-12-30T20:51:46.017889+00:00",
+        "measured_at": "2026-12-31T21:01:22.581657+00:00",
         "method": "metadata-v1"
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "ec690886-687d-4d59-9b1b-51311435d344",
-        "before_sequence": 39,
-        "after_sequence": 48,
+        "before_sequence": 48,
+        "after_sequence": 56,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -94,9 +64,9 @@
       "dataset_id": "86c5737d-df2c-5df6-b193-7dc6507c3fe9",
       "title": "Water Transportation Infrastructure",
       "provider": "canada-federal",
-      "observed_at": "2026-12-30T20:51:46.217776+00:00",
+      "observed_at": "2026-12-31T21:01:22.970733+00:00",
       "sha256": "255dd6de3e55141c0936cef6a1aee364fa6615a8179c8c0f1538bbcd961d10e7",
-      "sequence": 49,
+      "sequence": 57,
       "assessment": {
         "score": 70.0,
         "components": {
@@ -107,15 +77,15 @@
         "findings": [
           "Metadata modification date exceeds freshness threshold"
         ],
-        "measured_at": "2026-12-30T20:51:46.219270+00:00",
+        "measured_at": "2026-12-31T21:01:22.972250+00:00",
         "method": "metadata-v1"
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "86c5737d-df2c-5df6-b193-7dc6507c3fe9",
-        "before_sequence": 40,
-        "after_sequence": 49,
+        "before_sequence": 49,
+        "after_sequence": 57,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -126,9 +96,9 @@
       "dataset_id": "02560867-f60c-40ec-abf0-bb14ab126b5c",
       "title": "Departures of temperature and precipitation from normals",
       "provider": "canada-federal",
-      "observed_at": "2026-12-30T20:51:46.422928+00:00",
+      "observed_at": "2026-12-31T21:01:23.336342+00:00",
       "sha256": "50905f56e5e9daf701cdef49a16ea4aaa2747a74041a6c80ff59272a5e0764e3",
-      "sequence": 50,
+      "sequence": 58,
       "assessment": {
         "score": 70.0,
         "components": {
@@ -139,15 +109,15 @@
         "findings": [
           "Metadata modification date exceeds freshness threshold"
         ],
-        "measured_at": "2026-12-30T20:51:46.424598+00:00",
+        "measured_at": "2026-12-31T21:01:23.460286+00:00",
         "method": "metadata-v1"
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "02560867-f60c-40ec-abf0-bb14ab126b5c",
-        "before_sequence": 41,
-        "after_sequence": 50,
+        "before_sequence": 50,
+        "after_sequence": 58,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -158,9 +128,9 @@
       "dataset_id": "51dbf91e-509c-437b-ab9e-eca6d0bf6fa8",
       "title": "Climate Data Products",
       "provider": "canada-federal",
-      "observed_at": "2026-12-30T20:51:46.624543+00:00",
+      "observed_at": "2026-12-31T21:01:23.833728+00:00",
       "sha256": "86652a1448c20a1fb0c39b1ef74bc15eb06000feae29e752d435272553231423",
-      "sequence": 51,
+      "sequence": 59,
       "assessment": {
         "score": 70.0,
         "components": {
@@ -171,15 +141,15 @@
         "findings": [
           "Metadata modification date exceeds freshness threshold"
         ],
-        "measured_at": "2026-12-30T20:51:46.626371+00:00",
+        "measured_at": "2026-12-31T21:01:23.836397+00:00",
         "method": "metadata-v1"
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "51dbf91e-509c-437b-ab9e-eca6d0bf6fa8",
-        "before_sequence": 42,
-        "after_sequence": 51,
+        "before_sequence": 51,
+        "after_sequence": 59,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -190,26 +160,26 @@
       "dataset_id": "024d22a9-8def-4b82-903e-83ae19313ea8",
       "title": "Gross domestic product, income-based, quarterly",
       "provider": "canada-federal",
-      "observed_at": "2026-12-30T20:51:46.828951+00:00",
+      "observed_at": "2026-12-31T21:01:24.205913+00:00",
       "sha256": "3e7222b7161584abd450ace0bc175858edb91237a2384e592967820ba76e1ae0",
-      "sequence": 52,
+      "sequence": 60,
       "assessment": {
-        "score": 97.51,
+        "score": 97.43,
         "components": {
           "completeness": 1.0,
           "accessibility": 1.0,
-          "freshness": 0.917
+          "freshness": 0.9142
         },
         "findings": [],
-        "measured_at": "2026-12-30T20:51:46.836102+00:00",
+        "measured_at": "2026-12-31T21:01:24.207675+00:00",
         "method": "metadata-v1"
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "024d22a9-8def-4b82-903e-83ae19313ea8",
-        "before_sequence": 43,
-        "after_sequence": 52,
+        "before_sequence": 52,
+        "after_sequence": 60,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -220,26 +190,26 @@
       "dataset_id": "3d6e5aea-74d3-46bd-a72d-3eaf9df10d7f",
       "title": "Gross domestic product price indexes, quarterly",
       "provider": "canada-federal",
-      "observed_at": "2026-12-30T20:51:47.035286+00:00",
+      "observed_at": "2026-12-31T21:01:24.650589+00:00",
       "sha256": "a19c0040f8c53d22ae73836b9d1e35d74bdf6a33d6af587b672d7a3bda3d34ae",
-      "sequence": 53,
+      "sequence": 61,
       "assessment": {
-        "score": 97.51,
+        "score": 97.43,
         "components": {
           "completeness": 1.0,
           "accessibility": 1.0,
-          "freshness": 0.917
+          "freshness": 0.9142
         },
         "findings": [],
-        "measured_at": "2026-12-30T20:51:47.036928+00:00",
+        "measured_at": "2026-12-31T21:01:24.653204+00:00",
         "method": "metadata-v1"
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "3d6e5aea-74d3-46bd-a72d-3eaf9df10d7f",
-        "before_sequence": 44,
-        "after_sequence": 53,
+        "before_sequence": 53,
+        "after_sequence": 61,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -250,26 +220,26 @@
       "dataset_id": "6618565d-4e57-47ef-b7b4-d75e109fdf4f",
       "title": "Inventory of core public infrastructure assets",
       "provider": "canada-federal",
-      "observed_at": "2026-12-30T20:51:47.241448+00:00",
+      "observed_at": "2026-12-31T21:01:25.039315+00:00",
       "sha256": "680c77c6eb510e961058219c6837186c35d4bdaa86e599e169a84329a320ebe2",
-      "sequence": 54,
+      "sequence": 62,
       "assessment": {
-        "score": 94.96,
+        "score": 94.88,
         "components": {
           "completeness": 1.0,
           "accessibility": 1.0,
-          "freshness": 0.832
+          "freshness": 0.8292
         },
         "findings": [],
-        "measured_at": "2026-12-30T20:51:47.243225+00:00",
+        "measured_at": "2026-12-31T21:01:25.041056+00:00",
         "method": "metadata-v1"
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "6618565d-4e57-47ef-b7b4-d75e109fdf4f",
-        "before_sequence": 45,
-        "after_sequence": 54,
+        "before_sequence": 54,
+        "after_sequence": 62,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -277,5 +247,10 @@
       }
     }
   ],
-  "errors": []
+  "errors": [
+    {
+      "identifier": "ad17c1fe-ae10-45c3-8e8d-2dd69cc55759",
+      "error": "Unable to query canada-federal catalogue: The read operation timed out"
+    }
+  ]
 }
