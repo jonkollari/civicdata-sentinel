@@ -23,7 +23,7 @@ def assess_resources(dataset: DatasetMetadata, *, now: datetime | None = None) -
         if check.available:
             summary["available"] += 1
         elif check.status is None:
-            summary["transport_errors"] += 1
+            summary["no_http_response"] += 1
         elif check.status >= 400:
             summary["http_errors"] += 1
         else:
