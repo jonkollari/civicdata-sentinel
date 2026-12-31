@@ -5,10 +5,11 @@ from dataclasses import asdict
 from .changes import compare_snapshots
 from .history import SnapshotStore
 from .integrity import assess_metadata
+from .monitor import assess_resources
 from .providers import FederalCanadaProvider, ProviderError
 
 
-def collect(store: SnapshotStore, identifiers: list[str], *, provider=None) -> dict:
+def collect(store: SnapshotStore, identifiers: list[str], *, provider=None, verify: bool = False) -> dict:
     """Collect metadata independently for each target; retain partial successes."""
     if not identifiers or len(identifiers) > 50:
         raise ValueError("Watchlist must contain between 1 and 50 identifiers")
@@ -27,6 +28,7 @@ def collect(store: SnapshotStore, identifiers: list[str], *, provider=None) -> d
             current = store.record(dataset)
             seen.add(dataset.identifier)
             changes = compare_snapshots(previous, current) if previous else None
+            verification = assess_resources(dataset) if verify else None
             observations.append({
                 "dataset_id": dataset.identifier,
                 "title": dataset.title,
@@ -35,6 +37,7 @@ def collect(store: SnapshotStore, identifiers: list[str], *, provider=None) -> d
                 "sha256": current.sha256,
                 "sequence": current.sequence,
                 "assessment": assess_metadata(dataset).to_dict(),
+                **({"verification": verification} if verification is not None else {}),
                 "changed": changes.changed if changes else None,
                 "changes": asdict(changes) if changes else None,
             })
