@@ -42,6 +42,12 @@ def render(latest: dict, summary: dict, revision: str, published_at: str) -> str
         ("Historical observations", summary["total_observations"], f"{len(datasets)} distinct records"),
         ("Changed comparisons", changed, f"Of {comparable} comparable · {invalid} invalid"),
     ]
+    verified = [row["verification"]["resource_summary"] for row in observations if "verification" in row]
+    if verified:
+        total = sum(row["total"] for row in verified)
+        available = sum(row["available"] for row in verified)
+        cards.append(("Verified resource availability", f"{available} / {total}",
+                      f"{len(verified)} datasets probed · latest run only"))
     metrics = "".join(
         f'<article class="metric"><h2>{esc(label)}</h2><strong>{esc(value)}</strong>'
         f'<p>{esc(note)}</p></article>' for label, value, note in cards
