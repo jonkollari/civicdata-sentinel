@@ -41,3 +41,13 @@ def test_invalid_watchlist(tmp_path):
     for identifiers in ([], [" "], ["a"] * 51):
         with pytest.raises(ValueError):
             collect(store, identifiers)
+
+
+def test_optional_verification(tmp_path):
+    store = SnapshotStore(tmp_path / "history.sqlite")
+    provider = Mock()
+    provider.get_dataset.return_value = DatasetMetadata("a", "First", "p")
+    report = collect(store, ["a"], provider=provider, verify=True)
+    item = report["observations"][0]
+    assert item["assessment"]["method"] == "metadata-v1"
+    assert item["verification"]["resource_summary"]["total"] == 0
