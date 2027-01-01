@@ -51,3 +51,12 @@ def test_optional_verification(tmp_path):
     item = report["observations"][0]
     assert item["assessment"]["method"] == "metadata-v1"
     assert item["verification"]["resource_summary"]["total"] == 0
+
+
+def test_verification_history_persists(tmp_path):
+    path = tmp_path / "history.sqlite"
+    provider = Mock()
+    provider.get_dataset.return_value = DatasetMetadata("a", "First", "p")
+    collect(SnapshotStore(path), ["a"], provider=provider, verify=True)
+    collect(SnapshotStore(path), ["a"], provider=provider)
+    assert len(SnapshotStore(path).verification_history("p", "a")) == 1
