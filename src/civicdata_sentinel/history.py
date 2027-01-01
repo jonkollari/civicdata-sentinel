@@ -43,6 +43,28 @@ class SnapshotStore:
                 ON snapshots(provider, dataset_id, sequence)
             """)
 
+        with closing(self._connect()) as db, db:
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS resource_verifications (
+                    sequence INTEGER PRIMARY KEY REFERENCES snapshots(sequence),
+                    payload TEXT NOT NULL
+                )
+            """)
+
+    def record_verification(self, sequence: int, verification: dict) -> None:
+        with closing(self._connect()) as db, db:
+            db.execute("INSERT INTO resource_verifications(sequence,payload) VALUES(?,?)",
+                       (sequence, json.dumps(verification, sort_keys=True)))
+
+    def verification_history(self, provider: str, dataset_id: str) -> list[dict]:
+        with closing(self._connect()) as db:
+            rows = db.execute(
+                "SELECT v.payload FROM resource_verifications v JOIN snapshots s "
+                "ON v.sequence=s.sequence WHERE s.provider=? AND s.dataset_id=? "
+                "ORDER BY s.sequence DESC", (provider, dataset_id),
+            ).fetchall()
+        return [json.loads(row[0]) for row in rows]
+
     def _connect(self) -> sqlite3.Connection:
         return sqlite3.connect(self.path, timeout=10)
 
