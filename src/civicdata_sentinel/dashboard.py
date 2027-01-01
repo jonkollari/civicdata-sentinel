@@ -48,6 +48,11 @@ def render(latest: dict, summary: dict, revision: str, published_at: str) -> str
         available = sum(row["available"] for row in verified)
         cards.append(("Verified resource availability", f"{available} / {total}",
                       f"{len(verified)} datasets probed · latest run only"))
+    historical_checked = sum(row.get("historical_resources_checked", 0) for row in datasets)
+    if historical_checked:
+        historical_available = sum(row.get("historical_resources_available", 0) for row in datasets)
+        cards.append(("Historical resource availability", f"{historical_available} / {historical_checked}",
+                      "Successful probes across recorded runs"))
     metrics = "".join(
         f'<article class="metric"><h2>{esc(label)}</h2><strong>{esc(value)}</strong>'
         f'<p>{esc(note)}</p></article>' for label, value, note in cards
