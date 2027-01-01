@@ -28,11 +28,15 @@ def summarize(path: Path, latest: dict) -> dict:
                 changed += compare_snapshots(before, after).changed
             except ValueError:
                 invalid += 1
+        verifications = store.verification_history(provider, identifier)
         datasets.append({
             "provider": provider,
             "dataset_id": identifier,
             "title": records[-1].metadata.get("title"),
             "observations": count,
+            "verified_observations": len(verifications),
+            "historical_resources_checked": sum(v["resource_summary"]["total"] for v in verifications),
+            "historical_resources_available": sum(v["resource_summary"]["available"] for v in verifications),
             "first_observed": records[0].observed_at,
             "last_observed": records[-1].observed_at,
             "changed_transitions": changed,
