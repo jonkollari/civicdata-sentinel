@@ -29,6 +29,8 @@ def collect(store: SnapshotStore, identifiers: list[str], *, provider=None, veri
             seen.add(dataset.identifier)
             changes = compare_snapshots(previous, current) if previous else None
             verification = assess_resources(dataset) if verify else None
+            if verification is not None:
+                store.record_verification(current.sequence, verification)
             observations.append({
                 "dataset_id": dataset.identifier,
                 "title": dataset.title,
