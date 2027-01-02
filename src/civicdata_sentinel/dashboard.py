@@ -47,7 +47,7 @@ def render(latest: dict, summary: dict, revision: str, published_at: str) -> str
         total = sum(row["total"] for row in verified)
         available = sum(row["available"] for row in verified)
         cards.append(("Verified resource availability", f"{available} / {total}",
-                      f"{len(verified)} datasets probed · latest run only"))
+                      f"{len(verified)} datasets assessed · sampled resources, latest run"))
     historical_checked = sum(row.get("historical_resources_checked", 0) for row in datasets)
     if historical_checked:
         historical_available = sum(row.get("historical_resources_available", 0) for row in datasets)
