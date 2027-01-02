@@ -40,7 +40,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          python scripts/collect_watchlist.py --watchlist watchlist.json --db observations/history.sqlite --output observations/latest.json
+          python scripts/collect_watchlist.py --watchlist watchlist.json --db observations/history.sqlite --output observations/latest.json --verify --max-resources 2 --timeout 3
           status=$?
           set -e
           test -s observations/latest.json
