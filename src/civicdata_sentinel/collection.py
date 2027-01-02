@@ -9,7 +9,8 @@ from .monitor import assess_resources
 from .providers import FederalCanadaProvider, ProviderError
 
 
-def collect(store: SnapshotStore, identifiers: list[str], *, provider=None, verify: bool = False) -> dict:
+def collect(store: SnapshotStore, identifiers: list[str], *, provider=None, verify: bool = False,
+            max_resources: int | None = None, timeout: float = 10) -> dict:
     """Collect metadata independently for each target; retain partial successes."""
     if not identifiers or len(identifiers) > 50:
         raise ValueError("Watchlist must contain between 1 and 50 identifiers")
@@ -28,7 +29,7 @@ def collect(store: SnapshotStore, identifiers: list[str], *, provider=None, veri
             current = store.record(dataset)
             seen.add(dataset.identifier)
             changes = compare_snapshots(previous, current) if previous else None
-            verification = assess_resources(dataset) if verify else None
+            verification = assess_resources(dataset, max_resources=max_resources, timeout=timeout) if verify else None
             if verification is not None:
                 store.record_verification(current.sequence, verification)
             observations.append({
