@@ -4,26 +4,70 @@
       "dataset_id": "ad17c1fe-ae10-45c3-8e8d-2dd69cc55759",
       "title": "Preliminary housing starts",
       "provider": "canada-federal",
-      "observed_at": "2027-01-01T21:26:49.814339+00:00",
+      "observed_at": "2027-01-02T03:25:26.471056+00:00",
       "sha256": "54dfb3ae621b7a3d9d88367b5f60610195fb595062e9a4cae79d89c392c220b1",
-      "sequence": 63,
+      "sequence": 72,
       "assessment": {
-        "score": 91.18,
+        "score": 91.17,
         "components": {
           "completeness": 1.0,
           "accessibility": 1.0,
-          "freshness": 0.7061
+          "freshness": 0.7055
         },
         "findings": [],
-        "measured_at": "2027-01-01T21:26:49.824686+00:00",
+        "measured_at": "2027-01-02T03:25:26.730569+00:00",
         "method": "metadata-v1"
+      },
+      "verification": {
+        "dataset_id": "ad17c1fe-ae10-45c3-8e8d-2dd69cc55759",
+        "provider": "canada-federal",
+        "method": "verified-v2",
+        "measured_at": "2027-01-02T03:25:26.474397+00:00",
+        "score": 91.17,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.7055
+        },
+        "findings": [
+          "13 listed resources were not probed due to the configured limit"
+        ],
+        "resource_summary": {
+          "total": 2,
+          "available": 2,
+          "http_errors": 0,
+          "no_http_response": 0,
+          "other_failures": 0
+        },
+        "listed_resources": 15,
+        "skipped_resources": 13,
+        "resources": [
+          {
+            "identifier": "66c2c3c6-23f6-40ad-b0a9-3903217b2c79",
+            "url": "https://www150.statcan.gc.ca/n1/tbl/csv/34100147-eng.zip",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 130,
+            "content_type": "application/zip",
+            "error": null
+          },
+          {
+            "identifier": "02b526a2-8ca4-47e6-9d79-4143ae7e0b54",
+            "url": "https://www150.statcan.gc.ca/n1/tbl/csv/34100147-fra.zip",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 125,
+            "content_type": "application/zip",
+            "error": null
+          }
+        ]
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "ad17c1fe-ae10-45c3-8e8d-2dd69cc55759",
-        "before_sequence": 46,
-        "after_sequence": 63,
+        "before_sequence": 63,
+        "after_sequence": 72,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -34,26 +78,70 @@
       "dataset_id": "a1361030-c554-4bf1-83fb-42392c03e1da",
       "title": "Housing starts, all areas, Canada and provinces",
       "provider": "canada-federal",
-      "observed_at": "2027-01-01T21:26:50.105631+00:00",
+      "observed_at": "2027-01-02T03:25:27.094266+00:00",
       "sha256": "aab7b30ef6025b667870903051535471e3ee2d01c61e8038283e058f126a6278",
-      "sequence": 64,
+      "sequence": 73,
       "assessment": {
-        "score": 91.18,
+        "score": 91.17,
         "components": {
           "completeness": 1.0,
           "accessibility": 1.0,
-          "freshness": 0.7061
+          "freshness": 0.7055
         },
         "findings": [],
-        "measured_at": "2027-01-01T21:26:50.107740+00:00",
+        "measured_at": "2027-01-02T03:25:27.334224+00:00",
         "method": "metadata-v1"
+      },
+      "verification": {
+        "dataset_id": "a1361030-c554-4bf1-83fb-42392c03e1da",
+        "provider": "canada-federal",
+        "method": "verified-v2",
+        "measured_at": "2027-01-02T03:25:27.096414+00:00",
+        "score": 91.17,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.7055
+        },
+        "findings": [
+          "8 listed resources were not probed due to the configured limit"
+        ],
+        "resource_summary": {
+          "total": 2,
+          "available": 2,
+          "http_errors": 0,
+          "no_http_response": 0,
+          "other_failures": 0
+        },
+        "listed_resources": 10,
+        "skipped_resources": 8,
+        "resources": [
+          {
+            "identifier": "fd0726f5-fb85-4cb9-af82-faff81bf70e8",
+            "url": "https://www150.statcan.gc.ca/n1/tbl/csv/34100159-eng.zip",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 112,
+            "content_type": "application/zip",
+            "error": null
+          },
+          {
+            "identifier": "1635d1c0-2be6-4132-881d-8e2d83fe4769",
+            "url": "https://www150.statcan.gc.ca/n1/tbl/csv/34100159-fra.zip",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 125,
+            "content_type": "application/zip",
+            "error": null
+          }
+        ]
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "a1361030-c554-4bf1-83fb-42392c03e1da",
-        "before_sequence": 55,
-        "after_sequence": 64,
+        "before_sequence": 64,
+        "after_sequence": 73,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -64,26 +152,70 @@
       "dataset_id": "ec690886-687d-4d59-9b1b-51311435d344",
       "title": "Population estimates, quarterly",
       "provider": "canada-federal",
-      "observed_at": "2027-01-01T21:26:50.295852+00:00",
+      "observed_at": "2027-01-02T03:25:27.690009+00:00",
       "sha256": "f753ea9158738bc44fa31daab8483054b91c5e961034c7b3caa6c4747e9e2b1f",
-      "sequence": 65,
+      "sequence": 74,
       "assessment": {
-        "score": 98.66,
+        "score": 98.64,
         "components": {
           "completeness": 1.0,
           "accessibility": 1.0,
-          "freshness": 0.9553
+          "freshness": 0.9546
         },
         "findings": [],
-        "measured_at": "2027-01-01T21:26:50.297665+00:00",
+        "measured_at": "2027-01-02T03:25:27.942382+00:00",
         "method": "metadata-v1"
+      },
+      "verification": {
+        "dataset_id": "ec690886-687d-4d59-9b1b-51311435d344",
+        "provider": "canada-federal",
+        "method": "verified-v2",
+        "measured_at": "2027-01-02T03:25:27.692031+00:00",
+        "score": 98.64,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.9546
+        },
+        "findings": [
+          "3 listed resources were not probed due to the configured limit"
+        ],
+        "resource_summary": {
+          "total": 2,
+          "available": 2,
+          "http_errors": 0,
+          "no_http_response": 0,
+          "other_failures": 0
+        },
+        "listed_resources": 5,
+        "skipped_resources": 3,
+        "resources": [
+          {
+            "identifier": "4f68c5ea-7288-43ee-9e6c-7a4773e00921",
+            "url": "https://www150.statcan.gc.ca/n1/tbl/csv/17100009-fra.zip",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 134,
+            "content_type": "application/zip",
+            "error": null
+          },
+          {
+            "identifier": "a93370f7-f95e-4d95-b6bf-218c50fff10e",
+            "url": "https://www150.statcan.gc.ca/n1/tbl/csv/17100009-eng.zip",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 115,
+            "content_type": "application/zip",
+            "error": null
+          }
+        ]
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "ec690886-687d-4d59-9b1b-51311435d344",
-        "before_sequence": 56,
-        "after_sequence": 65,
+        "before_sequence": 65,
+        "after_sequence": 74,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -94,9 +226,9 @@
       "dataset_id": "86c5737d-df2c-5df6-b193-7dc6507c3fe9",
       "title": "Water Transportation Infrastructure",
       "provider": "canada-federal",
-      "observed_at": "2027-01-01T21:26:50.484275+00:00",
+      "observed_at": "2027-01-02T03:25:28.270553+00:00",
       "sha256": "255dd6de3e55141c0936cef6a1aee364fa6615a8179c8c0f1538bbcd961d10e7",
-      "sequence": 66,
+      "sequence": 75,
       "assessment": {
         "score": 70.0,
         "components": {
@@ -107,15 +239,60 @@
         "findings": [
           "Metadata modification date exceeds freshness threshold"
         ],
-        "measured_at": "2027-01-01T21:26:50.486003+00:00",
+        "measured_at": "2027-01-02T03:25:29.628899+00:00",
         "method": "metadata-v1"
+      },
+      "verification": {
+        "dataset_id": "86c5737d-df2c-5df6-b193-7dc6507c3fe9",
+        "provider": "canada-federal",
+        "method": "verified-v2",
+        "measured_at": "2027-01-02T03:25:28.272207+00:00",
+        "score": 70.0,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.0
+        },
+        "findings": [
+          "Metadata modification date exceeds freshness threshold",
+          "2 listed resources were not probed due to the configured limit"
+        ],
+        "resource_summary": {
+          "total": 2,
+          "available": 2,
+          "http_errors": 0,
+          "no_http_response": 0,
+          "other_failures": 0
+        },
+        "listed_resources": 4,
+        "skipped_resources": 2,
+        "resources": [
+          {
+            "identifier": "4ba70f1a-f5ad-41a9-b90d-e1ce8ceacf4d",
+            "url": "https://ftp.geogratis.gc.ca/pub/nrcan_rncan/raster/atlas_5_ed/eng/economic/transportationandcommunications/mcr4112.jpg",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 693,
+            "content_type": "image/jpeg",
+            "error": null
+          },
+          {
+            "identifier": "0b12b5f8-5638-41d7-99be-708efe453816",
+            "url": "https://ftp.geogratis.gc.ca/pub/nrcan_rncan/raster/atlas_5_ed/eng/economic/transportationandcommunications/mcr4112.pdf",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 662,
+            "content_type": "application/pdf",
+            "error": null
+          }
+        ]
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "86c5737d-df2c-5df6-b193-7dc6507c3fe9",
-        "before_sequence": 57,
-        "after_sequence": 66,
+        "before_sequence": 66,
+        "after_sequence": 75,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -126,9 +303,9 @@
       "dataset_id": "02560867-f60c-40ec-abf0-bb14ab126b5c",
       "title": "Departures of temperature and precipitation from normals",
       "provider": "canada-federal",
-      "observed_at": "2027-01-01T21:26:50.667983+00:00",
+      "observed_at": "2027-01-02T03:25:29.980536+00:00",
       "sha256": "50905f56e5e9daf701cdef49a16ea4aaa2747a74041a6c80ff59272a5e0764e3",
-      "sequence": 67,
+      "sequence": 76,
       "assessment": {
         "score": 70.0,
         "components": {
@@ -139,15 +316,60 @@
         "findings": [
           "Metadata modification date exceeds freshness threshold"
         ],
-        "measured_at": "2027-01-01T21:26:50.669938+00:00",
+        "measured_at": "2027-01-02T03:25:30.246258+00:00",
         "method": "metadata-v1"
+      },
+      "verification": {
+        "dataset_id": "02560867-f60c-40ec-abf0-bb14ab126b5c",
+        "provider": "canada-federal",
+        "method": "verified-v2",
+        "measured_at": "2027-01-02T03:25:29.982771+00:00",
+        "score": 70.0,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.0
+        },
+        "findings": [
+          "Metadata modification date exceeds freshness threshold",
+          "3 listed resources were not probed due to the configured limit"
+        ],
+        "resource_summary": {
+          "total": 2,
+          "available": 2,
+          "http_errors": 0,
+          "no_http_response": 0,
+          "other_failures": 0
+        },
+        "listed_resources": 5,
+        "skipped_resources": 3,
+        "resources": [
+          {
+            "identifier": "b2373bf3-c465-43ec-905f-8dd09b285134",
+            "url": "https://www150.statcan.gc.ca/n1/tbl/csv/38100090-fra.zip",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 128,
+            "content_type": "application/zip",
+            "error": null
+          },
+          {
+            "identifier": "7e7b815b-075f-4a8f-a323-caf7196a430a",
+            "url": "https://www150.statcan.gc.ca/n1/tbl/csv/38100090-eng.zip",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 134,
+            "content_type": "application/zip",
+            "error": null
+          }
+        ]
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "02560867-f60c-40ec-abf0-bb14ab126b5c",
-        "before_sequence": 58,
-        "after_sequence": 67,
+        "before_sequence": 67,
+        "after_sequence": 76,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -158,9 +380,9 @@
       "dataset_id": "51dbf91e-509c-437b-ab9e-eca6d0bf6fa8",
       "title": "Climate Data Products",
       "provider": "canada-federal",
-      "observed_at": "2027-01-01T21:26:50.868500+00:00",
+      "observed_at": "2027-01-02T03:25:30.619328+00:00",
       "sha256": "86652a1448c20a1fb0c39b1ef74bc15eb06000feae29e752d435272553231423",
-      "sequence": 68,
+      "sequence": 77,
       "assessment": {
         "score": 70.0,
         "components": {
@@ -171,15 +393,61 @@
         "findings": [
           "Metadata modification date exceeds freshness threshold"
         ],
-        "measured_at": "2027-01-01T21:26:50.890005+00:00",
+        "measured_at": "2027-01-02T03:25:31.388903+00:00",
         "method": "metadata-v1"
+      },
+      "verification": {
+        "dataset_id": "51dbf91e-509c-437b-ab9e-eca6d0bf6fa8",
+        "provider": "canada-federal",
+        "method": "verified-v2",
+        "measured_at": "2027-01-02T03:25:30.621507+00:00",
+        "score": 40.0,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 0.0,
+          "freshness": 0.0
+        },
+        "findings": [
+          "Metadata modification date exceeds freshness threshold",
+          "Some listed resources could not be reached during this observation",
+          "6 listed resources were not probed due to the configured limit"
+        ],
+        "resource_summary": {
+          "total": 2,
+          "available": 0,
+          "http_errors": 2,
+          "no_http_response": 0,
+          "other_failures": 0
+        },
+        "listed_resources": 8,
+        "skipped_resources": 6,
+        "resources": [
+          {
+            "identifier": "204cc214-64ac-480e-81f1-24cf0c456737",
+            "url": "http://climate.weather.gc.ca/climateData/almanacselection_e.html",
+            "status": 404,
+            "available": false,
+            "elapsed_ms": 368,
+            "content_type": null,
+            "error": "HTTP 404"
+          },
+          {
+            "identifier": "d4b768ab-f1e5-479a-bbdc-b8eb6bbe2521",
+            "url": "http://climate.weather.gc.ca/climateData/almanacselection_f.html",
+            "status": 404,
+            "available": false,
+            "elapsed_ms": 398,
+            "content_type": null,
+            "error": "HTTP 404"
+          }
+        ]
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "51dbf91e-509c-437b-ab9e-eca6d0bf6fa8",
-        "before_sequence": 59,
-        "after_sequence": 68,
+        "before_sequence": 68,
+        "after_sequence": 77,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -190,26 +458,70 @@
       "dataset_id": "024d22a9-8def-4b82-903e-83ae19313ea8",
       "title": "Gross domestic product, income-based, quarterly",
       "provider": "canada-federal",
-      "observed_at": "2027-01-01T21:26:51.079992+00:00",
+      "observed_at": "2027-01-02T03:25:31.840144+00:00",
       "sha256": "3e7222b7161584abd450ace0bc175858edb91237a2384e592967820ba76e1ae0",
-      "sequence": 69,
+      "sequence": 78,
       "assessment": {
-        "score": 97.34,
+        "score": 97.32,
         "components": {
           "completeness": 1.0,
           "accessibility": 1.0,
-          "freshness": 0.9115
+          "freshness": 0.9108
         },
         "findings": [],
-        "measured_at": "2027-01-01T21:26:51.081640+00:00",
+        "measured_at": "2027-01-02T03:25:32.100120+00:00",
         "method": "metadata-v1"
+      },
+      "verification": {
+        "dataset_id": "024d22a9-8def-4b82-903e-83ae19313ea8",
+        "provider": "canada-federal",
+        "method": "verified-v2",
+        "measured_at": "2027-01-02T03:25:31.842227+00:00",
+        "score": 97.32,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.9108
+        },
+        "findings": [
+          "3 listed resources were not probed due to the configured limit"
+        ],
+        "resource_summary": {
+          "total": 2,
+          "available": 2,
+          "http_errors": 0,
+          "no_http_response": 0,
+          "other_failures": 0
+        },
+        "listed_resources": 5,
+        "skipped_resources": 3,
+        "resources": [
+          {
+            "identifier": "03ad5777-07b6-4daf-9d1c-7acae8dc6e95",
+            "url": "https://www150.statcan.gc.ca/n1/tbl/csv/36100103-fra.zip",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 141,
+            "content_type": "application/zip",
+            "error": null
+          },
+          {
+            "identifier": "3adb8125-dafa-4575-826d-fcea7821851d",
+            "url": "https://www150.statcan.gc.ca/n1/tbl/csv/36100103-eng.zip",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 115,
+            "content_type": "application/zip",
+            "error": null
+          }
+        ]
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "024d22a9-8def-4b82-903e-83ae19313ea8",
-        "before_sequence": 60,
-        "after_sequence": 69,
+        "before_sequence": 69,
+        "after_sequence": 78,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -220,26 +532,70 @@
       "dataset_id": "3d6e5aea-74d3-46bd-a72d-3eaf9df10d7f",
       "title": "Gross domestic product price indexes, quarterly",
       "provider": "canada-federal",
-      "observed_at": "2027-01-01T21:26:51.296222+00:00",
+      "observed_at": "2027-01-02T03:25:32.458716+00:00",
       "sha256": "a19c0040f8c53d22ae73836b9d1e35d74bdf6a33d6af587b672d7a3bda3d34ae",
-      "sequence": 70,
+      "sequence": 79,
       "assessment": {
-        "score": 97.34,
+        "score": 97.32,
         "components": {
           "completeness": 1.0,
           "accessibility": 1.0,
-          "freshness": 0.9115
+          "freshness": 0.9108
         },
         "findings": [],
-        "measured_at": "2027-01-01T21:26:51.297773+00:00",
+        "measured_at": "2027-01-02T03:25:32.728835+00:00",
         "method": "metadata-v1"
+      },
+      "verification": {
+        "dataset_id": "3d6e5aea-74d3-46bd-a72d-3eaf9df10d7f",
+        "provider": "canada-federal",
+        "method": "verified-v2",
+        "measured_at": "2027-01-02T03:25:32.460546+00:00",
+        "score": 97.32,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.9108
+        },
+        "findings": [
+          "3 listed resources were not probed due to the configured limit"
+        ],
+        "resource_summary": {
+          "total": 2,
+          "available": 2,
+          "http_errors": 0,
+          "no_http_response": 0,
+          "other_failures": 0
+        },
+        "listed_resources": 5,
+        "skipped_resources": 3,
+        "resources": [
+          {
+            "identifier": "f4f60947-2b9d-4dc5-876d-853a3f3bd3bc",
+            "url": "https://www150.statcan.gc.ca/n1/tbl/csv/36100106-fra.zip",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 134,
+            "content_type": "application/zip",
+            "error": null
+          },
+          {
+            "identifier": "7c2a9417-9105-49da-9b19-3fd90c775922",
+            "url": "https://www150.statcan.gc.ca/n1/tbl/csv/36100106-eng.zip",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 133,
+            "content_type": "application/zip",
+            "error": null
+          }
+        ]
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "3d6e5aea-74d3-46bd-a72d-3eaf9df10d7f",
-        "before_sequence": 61,
-        "after_sequence": 70,
+        "before_sequence": 70,
+        "after_sequence": 79,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
@@ -250,26 +606,70 @@
       "dataset_id": "6618565d-4e57-47ef-b7b4-d75e109fdf4f",
       "title": "Inventory of core public infrastructure assets",
       "provider": "canada-federal",
-      "observed_at": "2027-01-01T21:26:51.497043+00:00",
+      "observed_at": "2027-01-02T03:25:33.062234+00:00",
       "sha256": "680c77c6eb510e961058219c6837186c35d4bdaa86e599e169a84329a320ebe2",
-      "sequence": 71,
+      "sequence": 80,
       "assessment": {
-        "score": 94.79,
+        "score": 94.77,
         "components": {
           "completeness": 1.0,
           "accessibility": 1.0,
-          "freshness": 0.8264
+          "freshness": 0.8257
         },
         "findings": [],
-        "measured_at": "2027-01-01T21:26:51.499021+00:00",
+        "measured_at": "2027-01-02T03:25:33.321053+00:00",
         "method": "metadata-v1"
+      },
+      "verification": {
+        "dataset_id": "6618565d-4e57-47ef-b7b4-d75e109fdf4f",
+        "provider": "canada-federal",
+        "method": "verified-v2",
+        "measured_at": "2027-01-02T03:25:33.064245+00:00",
+        "score": 94.77,
+        "components": {
+          "completeness": 1.0,
+          "accessibility": 1.0,
+          "freshness": 0.8257
+        },
+        "findings": [
+          "3 listed resources were not probed due to the configured limit"
+        ],
+        "resource_summary": {
+          "total": 2,
+          "available": 2,
+          "http_errors": 0,
+          "no_http_response": 0,
+          "other_failures": 0
+        },
+        "listed_resources": 5,
+        "skipped_resources": 3,
+        "resources": [
+          {
+            "identifier": "5488160c-4820-48af-ac69-e637399c552d",
+            "url": "https://www150.statcan.gc.ca/n1/tbl/csv/34100287-fra.zip",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 126,
+            "content_type": "application/zip",
+            "error": null
+          },
+          {
+            "identifier": "7ffeec06-614c-4b33-9b50-cbe7451268d2",
+            "url": "https://www150.statcan.gc.ca/n1/tbl/csv/34100287-eng.zip",
+            "status": 200,
+            "available": true,
+            "elapsed_ms": 129,
+            "content_type": "application/zip",
+            "error": null
+          }
+        ]
       },
       "changed": false,
       "changes": {
         "provider": "canada-federal",
         "dataset_id": "6618565d-4e57-47ef-b7b4-d75e109fdf4f",
-        "before_sequence": 62,
-        "after_sequence": 71,
+        "before_sequence": 71,
+        "after_sequence": 80,
         "metadata_changes": [],
         "added_resources": [],
         "removed_resources": [],
